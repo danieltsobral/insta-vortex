@@ -146,7 +146,7 @@ sequenceDiagram
     API->>API: Gera sessionToken aleatório (256 bits CSPRNG)
     API->>API: Calcula tokenHash = SHA-256(sessionToken)
     API->>DB: INSERT sessions (tokenHash, userId, expiresAt = now + 8h)
-    API-->>Browser: 200 OK + Set-Cookie: session=sessionToken; HttpOnly; SameSite=Lax; Path=/
+    API-->>Browser: 200 OK + Set-Cookie (session=sessionToken, HttpOnly, SameSite=Lax, Path=/)
 
     Note over Browser,DB: Requisições Subsequentes (REST & SSE)
     Browser->>API: GET /api/profiles (Cookie enviado automaticamente)
